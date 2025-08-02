@@ -39,23 +39,23 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
       {/* Navigation */}
-      <nav className="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-md border-b border-border">
+      <nav className="fixed top-0 w-full z-50 bg-background/90 backdrop-blur-md neon-border border-b">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
               <img 
                 src="/lovable-uploads/37d5354f-7668-4153-bd73-87b009e58010.png" 
                 alt="ALTINNOVA Logo" 
-                className="h-10 w-10"
+                className="h-12 w-12 logo-glow animate-float"
               />
-              <span className="text-2xl font-bold gradient-text">ALTINNOVA</span>
+              <span className="text-2xl font-bold gradient-text glow-text">ALTINNOVA</span>
             </div>
             <div className="hidden md:flex space-x-6">
-              <Button variant="ghost" onClick={() => scrollToSection("home")}>Home</Button>
-              <Button variant="ghost" onClick={() => scrollToSection("who-we-are")}>Who We Are</Button>
-              <Button variant="ghost" onClick={() => scrollToSection("our-approach")}>Our Approach</Button>
-              <Button variant="ghost" onClick={() => scrollToSection("our-work")}>Our Work</Button>
-              <Button variant="ghost" onClick={() => scrollToSection("contact")}>Contact</Button>
+              <Button variant="ghost" onClick={() => scrollToSection("home")} className="hover-glow">Home</Button>
+              <Button variant="ghost" onClick={() => scrollToSection("who-we-are")} className="hover-glow">Who We Are</Button>
+              <Button variant="ghost" onClick={() => scrollToSection("our-approach")} className="hover-glow">Our Approach</Button>
+              <Button variant="ghost" onClick={() => scrollToSection("our-work")} className="hover-glow">Our Work</Button>
+              <Button variant="ghost" onClick={() => scrollToSection("contact")} className="hover-glow">Contact</Button>
             </div>
           </div>
         </div>
@@ -69,27 +69,39 @@ const Index = () => {
           backgroundImage: `url(/lovable-uploads/d020a0d6-e1eb-4d30-a153-313e1b9f5ed6.png)`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat'
+          backgroundRepeat: 'no-repeat',
+          backgroundAttachment: 'fixed'
         }}
       >
-        <div className="absolute inset-0 bg-black/50"></div>
-        <div className="relative z-10 text-center max-w-4xl mx-auto px-4">
+        {/* Dramatic dark overlay with neon accents */}
+        <div className="absolute inset-0 hero-gradient"></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-primary/10 via-transparent to-accent/10 animate-pulse-glow"></div>
+        
+        {/* Floating neon particles */}
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute top-1/4 left-1/4 w-3 h-3 bg-primary rounded-full animate-float glow-border"></div>
+          <div className="absolute top-3/4 right-1/4 w-2 h-2 bg-secondary rounded-full animate-float glow-border" style={{animationDelay: '2s'}}></div>
+          <div className="absolute top-1/2 left-3/4 w-4 h-4 bg-accent rounded-full animate-float glow-border" style={{animationDelay: '4s'}}></div>
+          <div className="absolute top-1/3 right-1/3 w-1 h-1 bg-primary rounded-full animate-float glow-border" style={{animationDelay: '1s'}}></div>
+        </div>
+        
+        <div className="relative z-10 text-center max-w-4xl mx-auto px-4 animate-slide-up">
           <img 
             src="/lovable-uploads/37d5354f-7668-4153-bd73-87b009e58010.png" 
             alt="ALTINNOVA Logo" 
-            className="h-24 w-24 mx-auto mb-8 animate-pulse-glow"
+            className="h-32 w-32 mx-auto mb-8 logo-glow animate-float"
           />
-          <h1 className="text-6xl md:text-8xl font-bold mb-6 glow-text">
-            <span className="gradient-text">Turning Innovation</span>
+          <h1 className="text-6xl md:text-8xl font-bold mb-6">
+            <span className="gradient-text glow-text">Turning Innovation</span>
             <br />
-            <span className="text-white">into Impact</span>
+            <span className="text-foreground glow-text">into Impact</span>
           </h1>
-          <p className="text-xl md:text-2xl text-white/90 mb-8 max-w-2xl mx-auto">
+          <p className="text-xl md:text-2xl text-foreground/90 mb-8 max-w-2xl mx-auto animate-fade-in-delay">
             ALTINNOVA focuses on innovative technologies in renewable energy and digital transformation consulting
           </p>
           <Button 
             size="lg" 
-            className="bg-primary hover:bg-primary/90 glow-border animate-pulse-glow"
+            className="bg-gradient-to-r from-primary to-secondary hover:from-primary/90 hover:to-secondary/90 neon-border animate-pulse-glow hover-glow"
             onClick={() => scrollToSection("who-we-are")}
           >
             Discover Our Innovation <ArrowRight className="ml-2 h-5 w-5" />
@@ -98,11 +110,11 @@ const Index = () => {
       </section>
 
       {/* Who We Are Section */}
-      <section id="who-we-are" className="py-20 bg-card">
+      <section id="who-we-are" className="py-20 bg-card/50 backdrop-blur-sm">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <Badge variant="secondary" className="mb-4">Who We Are</Badge>
-            <h2 className="text-4xl md:text-6xl font-bold gradient-text mb-6">
+          <div className="text-center mb-16 animate-slide-up">
+            <Badge variant="secondary" className="mb-4 neon-border">Who We Are</Badge>
+            <h2 className="text-4xl md:text-6xl font-bold gradient-text glow-text mb-6">
               Innovation at the Core
             </h2>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
@@ -111,7 +123,7 @@ const Index = () => {
           </div>
 
           <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
-            <Card className="glow-border hover:animate-pulse-glow transition-all duration-300 cursor-pointer" onClick={showRenewableEnergyDetails}>
+            <Card className="neon-border hover-glow transition-all duration-300 cursor-pointer bg-card/80 backdrop-blur-sm animate-fade-in-delay" onClick={showRenewableEnergyDetails}>
               <CardHeader>
                 <div className="flex items-center space-x-3 mb-4">
                   <Lightbulb className="h-8 w-8 text-primary" />
